@@ -1,0 +1,72 @@
+[
+  {
+    "id": "psalm_46_10",
+    "reference": "Psalm 46:10",
+    "translation": "NIV",
+    "verse": "Be still, and know that I am God.",
+    "affirmation": "Right now, I stop trying to fix everything. I let God be God — and that is enough.",
+    "prayer": "Lord, quiet the storm inside me today. Speak peace over my anxious thoughts and let Your calm fill every corner of my heart. I cast my anxieties onto You, because You care for me, and I choose to rest in the shelter of Your unshakable love. Amen.",
+    "reflection": "What worry do you need to release to God today?",
+    "cat": "peace",
+    "moods": ["overwhelmed", "anxious"],
+    "isStarter": true,
+    "isOnboardingVerse": true,
+    "requiresSubscription": false
+  },
+  {
+    "id": "lamentations_3_22",
+    "reference": "Lamentations 3:22-23",
+    "translation": "NIV",
+    "verse": "His compassions never fail. They are new every morning.",
+    "affirmation": "This morning is brand new. Whatever yesterday held, God's mercies are already waiting — fresh, unearned, exactly enough for today.",
+    "prayer": "Father, Your mercies are new this morning. Help me leave behind yesterday's regret and walk into today's grace. Amen.",
+    "reflection": "What from yesterday do you need to leave behind today?",
+    "cat": "hope",
+    "moods": ["weary", "discouraged"],
+    "isStarter": true,
+    "isOnboardingVerse": false,
+    "requiresSubscription": false
+  },
+  {
+    "id": "philippians_4_6",
+    "reference": "Philippians 4:6",
+    "translation": "NIV",
+    "verse": "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.",
+    "affirmation": "Anxiety is a signal to pray, not a verdict. Today, I take every worry to God — and I trade it for peace.",
+    "prayer": "God, I bring You every worry that is sitting on my chest right now. I trade them for the peace that surpasses understanding. Amen.",
+    "reflection": "What is one anxiety you can present to God right now?",
+    "cat": "peace",
+    "moods": ["anxious", "overwhelmed"],
+    "isStarter": true,
+    "isOnboardingVerse": false,
+    "requiresSubscription": false
+  },
+  {
+    "id": "jeremiah_29_11",
+    "reference": "Jeremiah 29:11",
+    "translation": "NIV",
+    "verse": "I know the plans I have for you, plans to prosper you and not to harm you, plans to give you hope and a future.",
+    "affirmation": "God is not improvising with my life. He has a plan — full of hope, full of future — and today, I trust Him with every page.",
+    "prayer": "Father, I lay down my own plans today and trust the ones You have written. Give me hope for what is ahead. Amen.",
+    "reflection": "Where do you need God's hope today?",
+    "cat": "hope",
+    "moods": ["discouraged", "weary"],
+    "isStarter": true,
+    "isOnboardingVerse": false,
+    "requiresSubscription": false
+  },
+  {
+    "id": "matthew_11_28",
+    "reference": "Matthew 11:28",
+    "translation": "NIV",
+    "verse": "Come to me, all you who are weary and burdened, and I will give you rest.",
+    "affirmation": "I am tired, and I am allowed to be tired. Today, I lay it all down at Jesus' feet — and I let Him carry what I cannot.",
+    "prayer": "Jesus, You said come, and I am coming. I bring You my tiredness. Give me rest. Amen.",
+    "reflection": "What burden are you carrying that you can lay down right now?",
+    "cat": "presence",
+    "moods": ["weary"],
+    "isStarter": true,
+    "isOnboardingVerse": false,
+    "requiresSubscription": false
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "title": "Be Still, My Soul",
+    "subtitle": "Katharina von Schlegel · 1752",
+    "era": "Baroque",
+    "author": "Katharina von Schlegel; trans. Jane Borthwick, 1855",
+    "year": "1752",
+    "country": "Germany",
+    "tune": "Finlandia",
+    "composer": "Jean Sibelius",
+    "scripture": "Psalm 46:10",
+    "occasion": "Comfort, funeral",
+    "story": "Schlegel's text was translated from German by Jane Borthwick in 1855. The pairing with Sibelius's Finlandia (1899) came in the 20th century, after the Finnish anthem became a worldwide melody of consolation. The hymn quietly insists: the Lord is on thy side, even when nothing else is.",
+    "stanzas": [
+      "Be still, my soul: the Lord is on thy side;\nbear patiently the cross of grief or pain;\nleave to thy God to order and provide;\nin every change, He faithful will remain."
+    ],
+    "mood": "consolation"
+  },
+  {
+    "id": 2,
+    "title": "Joyful, Joyful, We Adore Thee",
+    "subtitle": "Henry van Dyke · 1907",
+    "era": "Modern",
+    "author": "Henry van Dyke",
+    "year": "1907",
+    "country": "USA",
+    "tune": "Hymn to Joy",
+    "composer": "Ludwig van Beethoven",
+    "scripture": "Psalm 98",
+    "occasion": "General praise",
+    "story": "Van Dyke wrote the hymn to fit the choral finale of Beethoven's Ninth Symphony. The Ode to Joy had long been associated with universal brotherhood; van Dyke's words gave it explicit Christian content. The match has proved irresistible. It is one of the few hymns where the music is older and more famous than the text.",
+    "stanzas": [
+      "Joyful, joyful, we adore thee,\nGod of glory, Lord of love;\nhearts unfold like flowers before thee,\nopening to the sun above."
+    ],
+    "mood": "praise"
+  },
+  {
+    "id": 3,
+    "title": "Great Is Thy Faithfulness",
+    "subtitle": "Thomas Chisholm · 1923",
+    "era": "Modern",
+    "author": "Thomas Chisholm",
+    "year": "1923",
+    "country": "USA",
+    "tune": "Faithfulness",
+    "composer": "William M. Runyan",
+    "scripture": "Lamentations 3:22-23",
+    "occasion": "General praise",
+    "story": "Chisholm was a Methodist of fragile health who supported himself as an insurance agent and sent his poems to friends. He wrote this one as a meditation on Lamentations 3:22–23 — the mercies of the Lord are new every morning. It sat almost unnoticed until Moody Bible Institute adopted it as an unofficial school hymn in the 1940s.",
+    "stanzas": [
+      "Great is thy faithfulness, O God my Father;\nthere is no shadow of turning with thee;\nthou changest not, thy compassions, they fail not;\nas thou hast been, thou forever wilt be."
+    ],
+    "mood": "gratitude"
+  }
+]

@@ -1,0 +1,68 @@
+//
+//  OnboardingWelcomeView.swift
+//  bestill
+//
+//  Slide 1 of 36 — the brand reveal. The mark breathes softly above the
+//  wordmark; below, the tagline "Three words, three times a day."
+//
+//  This is the only slide where the brand mark is the focal element.
+//  Every other slide subordinates it to typography.
+//
+
+import SwiftUI
+
+struct OnboardingWelcomeView: View {
+    let onNext: () -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+
+            Spacer()
+
+            // Hero — breathing brand mark
+            BrandMark(size: 96, breathing: true)
+                .padding(.bottom, 28)
+
+            // Eyebrow
+            BrandEyebrow(text: "A quiet place each day")
+                .padding(.bottom, 18)
+
+            // Wordmark
+            Text("bestill")
+                .font(.brandDisplay(size: 72))
+                .foregroundStyle(Color.brandCoral)
+                .padding(.bottom, 18)
+
+            // Tagline
+            VStack(spacing: 4) {
+                Text("Three words, three times a day.")
+                    .font(.brandDisplay(size: 18))
+                Text("One verse. One voice. One word of Hebrew or Greek.")
+                    .font(.brandBody(size: 16))
+            }
+            .foregroundStyle(Color.brandCream.opacity(0.85))
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 32)
+
+            Spacer()
+
+            // Hint above CTA
+            Text("tap to begin · take your time")
+                .font(.brandBody(size: 13))
+                .italic()
+                .foregroundStyle(Color.brandCream.opacity(0.36))
+                .padding(.bottom, 18)
+
+            // CTA
+            Button("Begin →", action: onNext)
+                .buttonStyle(GlassPillButtonStyle())
+                .padding(.bottom, 36)
+        }
+    }
+}
+
+#Preview {
+    OnboardingWelcomeView(onNext: {})
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.brandPlumGradient)
+}
