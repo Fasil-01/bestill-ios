@@ -14,9 +14,15 @@
 //
 
 import Foundation
+import os
 
 @MainActor
 final class ContentService: ObservableObject {
+
+    private static let logger = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "com.bestill",
+        category: "ContentService"
+    )
 
     static let shared = ContentService()
 
@@ -42,11 +48,17 @@ final class ContentService: ObservableObject {
     }
 
     private static func decode<T: Decodable>(_ name: String, as type: T.Type) -> T? {
-        guard
-            let url = Bundle.main.url(forResource: name, withExtension: "json"),
-            let data = try? Data(contentsOf: url)
-        else { return nil }
-        return try? JSONDecoder().decode(type, from: data)
+        guard let url = Bundle.main.url(forResource: name, withExtension: "json") else {
+            logger.error("missing bundle resource \(name, privacy: .public).json")
+            return nil
+        }
+        do {
+            let data = try Data(contentsOf: url)
+            return try JSONDecoder().decode(type, from: data)
+        } catch {
+            logger.error("decode \(name, privacy: .public).json failed: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
     }
 
     // MARK: - Selection (deterministic)

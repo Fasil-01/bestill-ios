@@ -117,11 +117,17 @@ final class AppState: ObservableObject {
     }
 
     static func todayKey(date: Date = Date()) -> String {
+        isoDayFormatter.string(from: date)
+    }
+
+    /// Cached formatter — DateFormatter is expensive to construct, and
+    /// `todayKey()` is called on every state mutation via `schedulePersist`.
+    private static let isoDayFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd"
         f.timeZone = .current
-        return f.string(from: date)
-    }
+        return f
+    }()
 }
 
 // MARK: - Snapshot (for persistence)

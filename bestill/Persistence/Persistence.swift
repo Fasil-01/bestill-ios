@@ -21,8 +21,14 @@
 //
 
 import Foundation
+import os
 
 enum Persistence {
+
+    private static let logger = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "com.bestill",
+        category: "Persistence"
+    )
 
     /// Where we write the state file. `applicationSupportDirectory` is the
     /// right home for app-managed data the user can't see directly. Files
@@ -51,9 +57,7 @@ enum Persistence {
             let data = try encoder.encode(snapshot)
             try data.write(to: fileURL, options: [.atomic])
         } catch {
-            // In production, route this to a logger. For now, print so a
-            // dev sees it during simulator runs without taking down the app.
-            print("[Persistence] save failed: \(error)")
+            logger.error("save failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
@@ -70,7 +74,7 @@ enum Persistence {
             decoder.dateDecodingStrategy = .iso8601
             return try decoder.decode(AppState.Snapshot.self, from: data)
         } catch {
-            print("[Persistence] load failed (treating as fresh install): \(error)")
+            logger.error("load failed, treating as fresh install: \(error.localizedDescription, privacy: .public)")
             return nil
         }
     }

@@ -81,11 +81,11 @@ struct ReaderView: View {
 
             // Profile + crown buttons (left/right)
             HStack {
-                circularGlassButton(systemName: "person.fill") {
+                circularGlassButton(systemName: "person.fill", label: "Profile") {
                     showProfile = true
                 }
                 Spacer()
-                circularGlassButton(systemName: "crown.fill") {
+                circularGlassButton(systemName: "crown.fill", label: "Subscription") {
                     showPaywall = true
                 }
             }
@@ -99,8 +99,12 @@ struct ReaderView: View {
         VStack(spacing: 18) {
             // Share + heart row
             HStack(spacing: 22) {
-                circularGlassButton(systemName: "square.and.arrow.up") {}
-                circularGlassButton(systemName: "heart") {
+                circularGlassButton(systemName: "square.and.arrow.up", label: "Share") {}
+                let isSaved = state.savedVerseIDs.contains(content.currentVerse(for: state).id)
+                circularGlassButton(
+                    systemName: isSaved ? "heart.fill" : "heart",
+                    label: isSaved ? "Unsave verse" : "Save verse"
+                ) {
                     toggleSave()
                 }
             }
@@ -113,7 +117,11 @@ struct ReaderView: View {
 
     // MARK: - Helpers
 
-    private func circularGlassButton(systemName: String, action: @escaping () -> Void) -> some View {
+    private func circularGlassButton(
+        systemName: String,
+        label: String,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
                 .font(.system(size: 18, weight: .regular))
@@ -126,6 +134,7 @@ struct ReaderView: View {
                     Circle().strokeBorder(Color.white.opacity(0.14), lineWidth: 1)
                 )
         }
+        .accessibilityLabel(label)
     }
 
     private func toggleSave() {

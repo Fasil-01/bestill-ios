@@ -51,11 +51,16 @@ extension StreakState {
 
     /// Helper to get yesterday's ISO date string.
     static func dateOffset(today: String, days: Int) -> String {
+        guard let date = isoDayFormatter.date(from: today) else { return today }
+        let shifted = Calendar.current.date(byAdding: .day, value: days, to: date) ?? date
+        return isoDayFormatter.string(from: shifted)
+    }
+
+    /// Cached formatter — see `AppState.todayKey` for why this is static.
+    private static let isoDayFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd"
         f.timeZone = .current
-        guard let date = f.date(from: today) else { return today }
-        let shifted = Calendar.current.date(byAdding: .day, value: days, to: date) ?? date
-        return f.string(from: shifted)
-    }
+        return f
+    }()
 }
