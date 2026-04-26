@@ -16,7 +16,7 @@ struct OnboardingProblemView: View {
             Spacer()
 
             BrandEyebrow(text: "A question")
-                .padding(.bottom, 32)
+                .padding(.bottom, BrandSpacing.xl)
 
             // Title — italic Cormorant with one emphasised word
             (
@@ -29,9 +29,12 @@ struct OnboardingProblemView: View {
             .foregroundStyle(Color.brandCream)
             .multilineTextAlignment(.center)
             .lineSpacing(6)
-            .padding(.horizontal, 32)
+            .padding(.horizontal, BrandGutter.card)
 
-            Spacer().frame(height: 28)
+            Spacer().frame(height: BrandSpacing.lg)
+
+            BrandHairline(width: 32, opacity: 0.32, color: .brandCoral)
+                .padding(.bottom, BrandSpacing.md)
 
             // Sub
             Text("The phone never sleeps. The mind never settles.\nIt grows harder to hear yourself think.")
@@ -39,7 +42,7 @@ struct OnboardingProblemView: View {
                 .foregroundStyle(Color.brandCream.opacity(0.74))
                 .multilineTextAlignment(.center)
                 .lineSpacing(4)
-                .padding(.horizontal, 36)
+                .padding(.horizontal, BrandGutter.card + BrandSpacing.xxs)
 
             Spacer()
 
@@ -47,11 +50,11 @@ struct OnboardingProblemView: View {
                 .font(.brandBody(size: 13))
                 .italic()
                 .foregroundStyle(Color.brandCream.opacity(0.36))
-                .padding(.bottom, 18)
+                .padding(.bottom, BrandSpacing.md)
 
             Button("Continue →", action: onNext)
                 .buttonStyle(GlassPillButtonStyle())
-                .padding(.bottom, 36)
+                .padding(.bottom, BrandSpacing.xl)
         }
     }
 }

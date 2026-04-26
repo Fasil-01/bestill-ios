@@ -34,11 +34,12 @@ struct OnboardingFlow: View {
             }
             .ignoresSafeArea()
 
-            // Top progress bar
+            // Top progress bar — sits *below* the notch so it's never
+            // clipped, and breathes 12pt off the safe-area edge.
             VStack(spacing: 0) {
                 progressBar
-                    .padding(.horizontal, 24)
-                    .padding(.top, 8)
+                    .padding(.horizontal, BrandGutter.chrome)
+                    .padding(.top, BrandSpacing.sm)
                 Spacer()
             }
 
