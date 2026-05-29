@@ -18,7 +18,9 @@ struct VerseCardView: View {
     var body: some View {
         VStack(spacing: 0) {
 
-            Spacer().frame(height: 100)
+            // Top breath = top-chrome height + safe-area buffer. Keeps
+            // the verse from colliding with the profile/page-indicator row.
+            Spacer(minLength: BrandSpacing.xxl + BrandSpacing.lg)
 
             // Verse text — center, italic Cormorant, responsive size
             Text(verse.verse)
@@ -26,40 +28,33 @@ struct VerseCardView: View {
                 .foregroundStyle(Color.brandCream)
                 .multilineTextAlignment(.center)
                 .lineSpacing(verse.verse.count > 120 ? 4 : 8)
-                .padding(.horizontal, 32)
+                .padding(.horizontal, BrandGutter.card)
                 .shadow(color: .black.opacity(0.4), radius: 16)
+                .accessibilityAddTraits(.isHeader)
 
-            Spacer().frame(height: 20)
+            Spacer().frame(height: BrandSpacing.md)
 
-            // Reference with em-dash flanks
-            HStack(spacing: 14) {
-                Capsule().fill(Color.brandCream.opacity(0.32))
-                    .frame(width: 22, height: 1)
-                Text("\(verse.reference) · \(verse.translation)".uppercased())
-                    .font(.brandKicker(size: 11))
-                    .tracking(BrandTracking.reference)
-                    .foregroundStyle(Color.brandCream.opacity(0.62))
-                Capsule().fill(Color.brandCream.opacity(0.32))
-                    .frame(width: 22, height: 1)
-            }
+            // Reference — flanked mono caps (e.g. "PSALM 46:10 · NIV")
+            BrandReferenceLabel(text: "\(verse.reference) · \(verse.translation)")
 
-            // Hairline + "today" label + affirmation
-            VStack(spacing: 16) {
-                Spacer().frame(height: 20)
+            // "Today" affirmation — separated by a hairline that signals
+            // a shift from the canonical text to the personal voice.
+            VStack(spacing: BrandSpacing.sm) {
+                Spacer().frame(height: BrandSpacing.lg)
                 BrandHairline(width: 40, opacity: 0.4)
                 Text("today")
                     .font(.brandBody(size: 12))
                     .foregroundStyle(Color.brandCream.opacity(0.55))
-                    .padding(.top, 4)
+                    .padding(.top, BrandSpacing.xxs)
                 Text(verse.affirmation)
                     .font(.brandBody(size: 16))
                     .foregroundStyle(Color.brandCream.opacity(0.86))
                     .multilineTextAlignment(.center)
                     .lineSpacing(4)
-                    .padding(.horizontal, 32)
+                    .padding(.horizontal, BrandGutter.card)
             }
 
-            Spacer()
+            Spacer(minLength: BrandSpacing.xl)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }

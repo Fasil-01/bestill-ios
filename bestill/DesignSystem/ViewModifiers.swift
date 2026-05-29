@@ -10,6 +10,35 @@
 
 import SwiftUI
 
+// MARK: - Spacing scale
+
+/// One vertical rhythm for the whole app. Cards, sheets, and onboarding
+/// all share these stops so the editorial feel reads consistently.
+enum BrandSpacing {
+    /// 4pt — between paired tokens (eyebrow line + glyph).
+    static let xxs: CGFloat = 4
+    /// 8pt — internal padding inside small components.
+    static let xs:  CGFloat = 8
+    /// 14pt — between tightly-coupled lines (transliteration → meaning).
+    static let sm:  CGFloat = 14
+    /// 20pt — verse → reference, prayer → Amen breathing room.
+    static let md:  CGFloat = 20
+    /// 28pt — between stanzas (reference → affirmation block).
+    static let lg:  CGFloat = 28
+    /// 40pt — between hero and supporting text on onboarding slides.
+    static let xl:  CGFloat = 40
+    /// 64pt — large vertical breath above hero elements on phones.
+    static let xxl: CGFloat = 64
+}
+
+/// Horizontal gutter for full-bleed editorial copy. The brand's content
+/// hangs in a 32pt-gutter column on iPhone — wider for sheets / settings.
+enum BrandGutter {
+    static let card:    CGFloat = 32
+    static let chrome:  CGFloat = 24
+    static let prayer:  CGFloat = 38
+}
+
 // MARK: - Brand backdrop
 
 /// The full-bleed plum backdrop with a subtle sunrise glow at the top.
@@ -104,10 +133,63 @@ struct GlassPillButtonStyle: ButtonStyle {
 struct BrandHairline: View {
     var width: CGFloat = 64
     var opacity: Double = 0.5
+    var color: Color = .brandWarmGlow
 
     var body: some View {
         Rectangle()
-            .fill(Color.brandWarmGlow.opacity(opacity))
+            .fill(color.opacity(opacity))
             .frame(width: width, height: 1)
+    }
+}
+
+// MARK: - Reference label
+
+/// The flanked mono-caps label used under verses, after quotes, and
+/// for the meaning of a Word. Two short hairlines bracket the text;
+/// this consolidates a pattern that was duplicated across three cards.
+struct BrandReferenceLabel: View {
+    let text: String
+    var color: Color = .brandCream.opacity(0.62)
+    var lineColor: Color = .brandCream.opacity(0.32)
+    var size: CGFloat = 11
+    var flankWidth: CGFloat = 22
+
+    var body: some View {
+        HStack(spacing: BrandSpacing.sm) {
+            Capsule().fill(lineColor).frame(width: flankWidth, height: 1)
+            Text(text.uppercased())
+                .font(.brandKicker(size: size))
+                .tracking(BrandTracking.reference)
+                .foregroundStyle(color)
+                .padding(.trailing, 2) // optical balance vs. tracking
+            Capsule().fill(lineColor).frame(width: flankWidth, height: 1)
+        }
+    }
+}
+
+// MARK: - Glass circular icon button
+
+/// The ghost-glass round button used by the reader's top + bottom
+/// chrome. Centralised so every chrome icon is sized and shaded
+/// identically across the app.
+struct GlassCircleButton: View {
+    let systemName: String
+    var diameter: CGFloat = 44
+    var iconSize: CGFloat = 17
+    var tint: Color = .brandCream
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: systemName)
+                .font(.system(size: iconSize, weight: .regular))
+                .foregroundStyle(tint)
+                .frame(width: diameter, height: diameter)
+                .background(Circle().fill(Color.white.opacity(0.06)))
+                .overlay(
+                    Circle().strokeBorder(Color.white.opacity(0.14), lineWidth: 1)
+                )
+        }
+        .accessibilityLabel(Text(systemName))
     }
 }

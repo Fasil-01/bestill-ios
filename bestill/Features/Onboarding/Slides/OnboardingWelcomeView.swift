@@ -21,28 +21,33 @@ struct OnboardingWelcomeView: View {
 
             // Hero — breathing brand mark
             BrandMark(size: 96, breathing: true)
-                .padding(.bottom, 28)
+                .padding(.bottom, BrandSpacing.lg)
 
             // Eyebrow
             BrandEyebrow(text: "A quiet place each day")
-                .padding(.bottom, 18)
+                .padding(.bottom, BrandSpacing.md)
 
-            // Wordmark
+            // Wordmark — coral here is the only context-specific accent;
+            // every other surface stays in Warm Glow.
             Text("bestill")
                 .font(.brandDisplay(size: 72))
                 .foregroundStyle(Color.brandCoral)
-                .padding(.bottom, 18)
+                .padding(.bottom, BrandSpacing.md)
 
-            // Tagline
-            VStack(spacing: 4) {
+            // Tagline — display first line, body second, hairline tucked
+            // between to mark the shift in voice.
+            VStack(spacing: BrandSpacing.sm) {
                 Text("Three words, three times a day.")
                     .font(.brandDisplay(size: 18))
-                Text("One verse. One voice. One word of Hebrew or Greek.")
+                BrandHairline(width: 32, opacity: 0.35,
+                              color: .brandCoral)
+                Text("One verse. One voice.\nOne word of Hebrew or Greek.")
                     .font(.brandBody(size: 16))
+                    .lineSpacing(3)
             }
             .foregroundStyle(Color.brandCream.opacity(0.85))
             .multilineTextAlignment(.center)
-            .padding(.horizontal, 32)
+            .padding(.horizontal, BrandGutter.card)
 
             Spacer()
 
@@ -51,12 +56,12 @@ struct OnboardingWelcomeView: View {
                 .font(.brandBody(size: 13))
                 .italic()
                 .foregroundStyle(Color.brandCream.opacity(0.36))
-                .padding(.bottom, 18)
+                .padding(.bottom, BrandSpacing.md)
 
             // CTA
             Button("Begin →", action: onNext)
                 .buttonStyle(GlassPillButtonStyle())
-                .padding(.bottom, 36)
+                .padding(.bottom, BrandSpacing.xl)
         }
     }
 }

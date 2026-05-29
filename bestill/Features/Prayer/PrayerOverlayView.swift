@@ -33,15 +33,16 @@ struct PrayerOverlayView: View {
             VStack(spacing: 0) {
                 Spacer()
 
-                // Brand mark + "Prayer" eyebrow
+                // Brand mark + "Prayer" eyebrow — small here so the
+                // typed prose dominates the field of vision.
                 BrandMark(size: 32, breathing: true)
-                    .padding(.bottom, 14)
+                    .padding(.bottom, BrandSpacing.sm)
 
                 Text("Prayer".uppercased())
                     .font(.brandKicker(size: 11))
                     .tracking(BrandTracking.reference)
                     .foregroundStyle(Color.brandCream.opacity(0.6))
-                    .padding(.bottom, 38)
+                    .padding(.bottom, BrandSpacing.xl)
 
                 // Typewritten prayer — tap to skip
                 Text(typed)
@@ -49,16 +50,22 @@ struct PrayerOverlayView: View {
                     .foregroundStyle(Color.brandCream)
                     .multilineTextAlignment(.center)
                     .lineSpacing(8)
-                    .padding(.horizontal, 38)
+                    .padding(.horizontal, BrandGutter.prayer)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .onTapGesture { skip() }
+                    .accessibilityHint("Double tap to reveal the rest of the prayer")
 
                 Spacer()
+
+                // Hairline above the Amen button — separates the
+                // contemplative reading field from the closing action.
+                BrandHairline(width: 32, opacity: 0.35)
+                    .padding(.bottom, BrandSpacing.md)
 
                 // Amen button
                 Button("Amen") { onAmen() }
                     .buttonStyle(GlassPillButtonStyle(fontSize: 18))
-                    .padding(.bottom, 40)
+                    .padding(.bottom, BrandSpacing.xl)
             }
         }
         .preferredColorScheme(.dark)

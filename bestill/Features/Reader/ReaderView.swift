@@ -44,15 +44,15 @@ struct ReaderView: View {
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .ignoresSafeArea()
 
-                // Top chrome — page dots + profile + crown
+                // Top chrome — profile · page indicator · crown
                 topChrome
                     .frame(maxWidth: .infinity, alignment: .top)
-                    .padding(.top, geo.safeAreaInsets.top + 8)
+                    .padding(.top, geo.safeAreaInsets.top + BrandSpacing.sm)
 
-                // Bottom chrome — share + heart + Pray pill
+                // Bottom chrome — share · Pray · save
                 bottomChrome
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                    .padding(.bottom, geo.safeAreaInsets.bottom + 24)
+                    .padding(.bottom, geo.safeAreaInsets.bottom + BrandSpacing.md)
             }
         }
         .sheet(isPresented: $showProfile) {
@@ -67,65 +67,73 @@ struct ReaderView: View {
 
     // MARK: - Top chrome
 
+    /// One row: profile (left) · page indicator (center) · crown (right).
+    /// Consolidating the row keeps the verse-card vertical real-estate
+    /// generous, and the dots read as a *navigational status* rather than
+    /// a separate UI block.
     private var topChrome: some View {
-        VStack(spacing: 14) {
-            // Three-dot page indicator
-            HStack(spacing: 8) {
-                ForEach(0..<3, id: \.self) { i in
-                    Capsule()
-                        .fill(i == pageIndex ? Color.brandCream : Color.brandCream.opacity(0.25))
-                        .frame(width: i == pageIndex ? 18 : 6, height: 4)
-                }
+        HStack(spacing: 0) {
+            GlassCircleButton(systemName: "person.fill") {
+                showProfile = true
             }
-            .animation(.easeInOut(duration: 0.25), value: pageIndex)
 
-            // Profile + crown buttons (left/right)
-            HStack {
-                circularGlassButton(systemName: "person.fill") {
-                    showProfile = true
-                }
-                Spacer()
-                circularGlassButton(systemName: "crown.fill") {
-                    showPaywall = true
-                }
+            Spacer(minLength: BrandSpacing.md)
+
+            pageIndicator
+                .accessibilityLabel(Text("Page \(pageIndex + 1) of 3"))
+
+            Spacer(minLength: BrandSpacing.md)
+
+            GlassCircleButton(systemName: "crown.fill",
+                              tint: .brandWarmGlow) {
+                showPaywall = true
             }
-            .padding(.horizontal, 24)
         }
+        .padding(.horizontal, BrandGutter.chrome)
+    }
+
+    /// The expanding-pill indicator. The active stop fills with cream
+    /// while inactive stops sit in a low-contrast tint, mirroring the
+    /// brand's "warm dot in a quiet field" motif.
+    private var pageIndicator: some View {
+        HStack(spacing: BrandSpacing.xs) {
+            ForEach(0..<3, id: \.self) { i in
+                Capsule()
+                    .fill(i == pageIndex ? Color.brandCream : Color.brandCream.opacity(0.22))
+                    .frame(width: i == pageIndex ? 22 : 6, height: 4)
+            }
+        }
+        .animation(.easeInOut(duration: 0.25), value: pageIndex)
     }
 
     // MARK: - Bottom chrome
 
+    /// Share + Pray + Save in a single row. Pray dominates the centre as
+    /// the primary action; the auxiliary glass buttons flank it so they
+    /// can be reached with a thumb without crowding the CTA.
     private var bottomChrome: some View {
-        VStack(spacing: 18) {
-            // Share + heart row
-            HStack(spacing: 22) {
-                circularGlassButton(systemName: "square.and.arrow.up") {}
-                circularGlassButton(systemName: "heart") {
-                    toggleSave()
-                }
-            }
+        HStack(spacing: BrandSpacing.lg) {
+            GlassCircleButton(systemName: "square.and.arrow.up") {}
 
-            // Pray pill — primary CTA
             Button("Pray") { showPrayer = true }
                 .buttonStyle(GlassPillButtonStyle())
+                .layoutPriority(1)
+
+            GlassCircleButton(
+                systemName: isSaved ? "heart.fill" : "heart",
+                tint: isSaved ? .brandWarmGlow : .brandCream
+            ) {
+                toggleSave()
+            }
         }
+        .padding(.horizontal, BrandGutter.chrome)
+        .animation(.easeOut(duration: 0.18), value: isSaved)
     }
 
     // MARK: - Helpers
 
-    private func circularGlassButton(systemName: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: systemName)
-                .font(.system(size: 18, weight: .regular))
-                .foregroundStyle(Color.brandCream)
-                .frame(width: 44, height: 44)
-                .background(
-                    Circle().fill(Color.white.opacity(0.06))
-                )
-                .overlay(
-                    Circle().strokeBorder(Color.white.opacity(0.14), lineWidth: 1)
-                )
-        }
+    private var isSaved: Bool {
+        state.savedVerseIDs.contains(content.currentVerse(for: state).id)
     }
 
     private func toggleSave() {
